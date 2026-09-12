@@ -1,0 +1,6 @@
+interface:
+  display_name: "Software Engineering Architect"
+  short_description: "Explicit design, diagnosis, and review coordinator"
+  default_prompt: "Use $software-engineering-architect to choose the smallest testable plan for this consequential engineering change."
+policy:
+  allow_implicit_invocation: false

@@ -6,7 +6,7 @@ description: >
   artifact signing/Sigstore, release provenance, and policy-as-code. Use explicitly for these
   delivery-chain concerns rather than general application vulnerabilities or deep AI-agent security.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Secure Software Delivery and Supply Chain v2
@@ -23,6 +23,8 @@ This skill owns:
 - package provenance, dependency confusion, typosquatting/slopsquatting
 - repository and history secret exposure
 - GitHub Actions / CI trust and token permissions
+- GitHub Actions privilege hardening, untrusted-input handling, immutable
+  action references, and workflow efficiency when CI design is in scope
 - container, filesystem, Kubernetes and IaC security review
 - artifact signing, Sigstore/Cosign, provenance and verification policy
 - OPA/Rego/Gatekeeper policy-as-code
@@ -52,6 +54,16 @@ Route ordinary source-code auth/injection/XSS/payment/upload issues to `vibe-cod
 - OPA/Rego/Gatekeeper → `workflows/implementing-policy-as-code-with-open-policy-agent.md`
 
 Load only the selected workflow and directly necessary supporting files.
+
+## CI trust and efficiency boundary
+
+For CI review, trace trigger → actor/control context → untrusted input →
+permissions/secrets → action or command → artifact/release effect. Check
+privileged triggers, token scope, secret exposure, mutable third-party actions,
+shell interpolation, artifact provenance, and approval environments before
+rating a concern. Treat CI-minute/caching/parallelism improvements as a
+separate efficiency recommendation: never weaken isolation, verification, or
+approval controls merely to reduce runtime or cost.
 
 ## Shared evidence model
 

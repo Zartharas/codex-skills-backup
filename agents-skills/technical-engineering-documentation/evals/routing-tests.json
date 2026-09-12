@@ -1,0 +1,1 @@
+{"should_trigger":["write an ADR for this database decision","draft an incident runbook","produce an engineering handoff"],"should_not_trigger":["make this academic paragraph clearer","create durable agent context for this repo","implement the change"],"routes_to":["academic-manuscript-copyedit","durable-project-context","software-engineering-architect"]}

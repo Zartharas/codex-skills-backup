@@ -1,0 +1,1 @@
+{"should_trigger":["build a regression suite for this tool-using agent","compare agent success and variance across model versions"],"should_not_trigger":["red-team this agent for prompt injection","build an MCP OAuth flow","write a unit test for this parser"],"routes_to":["ai-agent-rag-mcp-security-suite","chatgpt-mcp-app-engineer","test-driven-development"]}

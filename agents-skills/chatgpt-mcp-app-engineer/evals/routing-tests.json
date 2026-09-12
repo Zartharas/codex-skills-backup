@@ -1,0 +1,1 @@
+{"should_trigger":["$chatgpt-mcp-app-engineer design a ChatGPT App tool for a ticket system","$chatgpt-mcp-app-engineer review this MCP tool schema and OAuth boundary"],"should_not_trigger":["is this MCP server vulnerable to tool poisoning?","what does MCP mean?","install a browser extension"],"routes_to":["ai-agent-rag-mcp-security-suite","openai-docs","plugin-management"]}

@@ -1,0 +1,1 @@
+{"should_trigger":["define SLOs and alerts for this API","review retry and backpressure behavior before launch"],"should_not_trigger":["contain a confirmed cloud compromise","add a single endpoint","audit this Terraform plan"],"routes_to":["incident-response-crisis-communications","test-driven-development","cloud-security-architecture-suite"]}

@@ -38,6 +38,12 @@ Route incident command, stakeholder communications, or containment planning to
 to `digital-forensics-malware-suite`. A detection or hunt finding is evidence
 for triage, not proof of compromise or authorization to contain systems.
 
+Route cross-platform telemetry architecture, integration ownership, identity
+boundary design, platform reliability, or enterprise security strategy to
+`enterprise-security-engineering-architect`. Do not escalate a single log,
+detection, hunt, UEBA, or SOAR task merely because an enterprise platform is
+named.
+
 When two routes remain plausible, ask one narrow question or choose the more specific, lower-impact workflow and state the assumption.
 
 ## Shared execution contract

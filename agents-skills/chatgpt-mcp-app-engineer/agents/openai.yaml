@@ -1,0 +1,6 @@
+interface:
+  display_name: "ChatGPT / MCP App Engineer"
+  short_description: "Explicit app and MCP integration workflow"
+  default_prompt: "Use $chatgpt-mcp-app-engineer to design this app or MCP integration with verified host capabilities."
+policy:
+  allow_implicit_invocation: false

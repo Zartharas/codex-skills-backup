@@ -1,0 +1,6 @@
+interface:
+  display_name: "Repository Forensics & Ownership"
+  short_description: "Explicit Git-history and stewardship analysis"
+  default_prompt: "Use $repository-forensics-ownership to assess maintainership concentration in this authorized repository."
+policy:
+  allow_implicit_invocation: false

@@ -8,7 +8,7 @@ live plugin caches. Use this to restore the setup on a new device.
 | Path | Contents |
 |---|---|
 | `codex-cc-skills/` | Codex Desktop + CLI skills: `superpowers`, `memory-system`, `agent-workflows`, `task-observer` (each with `SKILL.md` + `skills/` sub-skills) |
-| `agents-skills/` | Community suite under `~/.agents/skills/`: 25 validated skills with Karpathy-guided assumptions, surgical changes, and goal checks (security assessment, academic, AI/RAG/MCP, application security, TDD, evidence-first execution, provenance hygiene, caveman, ponytail, agent-browser, durable project context, etc.) |
+| `agents-skills/` | Snapshot of the user-installed skill catalog: the current `~/.agents/skills/` packages plus `durable-project-context`. Includes security, academic, AI/RAG/MCP, software architecture, reliability, documentation, evaluation, file-to-Markdown conversion, TDD, evidence-first execution, and related workflows. |
 | `config.toml` | `~/.codex-cc/config.toml` with **ephemeral temp-dir trust entries removed**. Provider uses a local-loop OmniRoute endpoint — no real secrets. |
 | `AGENTS.md` | Global activation instructions read by Codex Desktop (`~/.codex-cc/AGENTS.md`). The CLI's `~/.codex/AGENTS.md` symlinks to this. |
 | `codex-cli-AGENTS.md` | The Codex CLI copy of the same file. |

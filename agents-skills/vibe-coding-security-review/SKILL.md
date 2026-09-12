@@ -9,7 +9,7 @@ description: >
   secure-software-delivery-supply-chain and deep RAG/agent/MCP security work in
   ai-agent-rag-mcp-security-suite.
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # Vibe Coding Security Review v2
@@ -62,12 +62,26 @@ Choose the smallest mode that answers the request:
 - **diff** — review changed lines plus the minimum surrounding call/auth/data-flow context needed to assess them.
 - **audit** — repository or scoped-path static review with threat-oriented prioritization.
 - **deep** — targeted runtime reproduction, test harness, fuzzing, or PoC work only when authorized and proportionate.
+- **threat-model** — repository-grounded identification of assets, trust
+  boundaries, attacker capabilities, abuse paths, and mitigations before or
+  alongside an audit. It is not a substitute for evidence that an exploit is
+  reachable.
 
 Do not escalate from `diff` to `audit` or `deep` merely because a broader
 review is possible. Escalate only when the available evidence cannot resolve a
 security decision that matters to the requested change.
 
 ## Evidence-first workflow
+
+### Threat-model mode
+
+Map the smallest relevant system: entry points, protected assets, identities,
+data stores, external dependencies, trust boundaries, and security controls.
+For each plausible attacker, trace an abuse path to a concrete protected asset
+or action, then identify the control expected to stop it. Keep architectural
+risks, hardening opportunities, and validated vulnerabilities separate. Route
+model, RAG, MCP, and agent-authority paths to
+`ai-agent-rag-mcp-security-suite`.
 
 ### 1. Scope and architecture
 
