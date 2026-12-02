@@ -58,6 +58,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+For each preventive control, identify where it is enforced, which resources or identities are excluded, and who owns exceptions. Label proposed, deployed, and observed-effective separately; use read-only evidence from the scoped account and region.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

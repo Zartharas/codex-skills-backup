@@ -49,7 +49,7 @@ Project documentation may describe intended behavior and architecture. Use it as
 2. Never reproduce discovered secrets, passwords, tokens, private keys, authorization headers, signed URLs, or credential-bearing connection strings. Report type + location + redacted fingerprint only.
 3. Never auto-install a scanner, package, browser extension, MCP server, action, or dependency. If an already-installed tool materially improves evidence, use it only within the user's authorized scope.
 4. Do not send repository content, secrets, unpublished code, or customer data to an external service unless the user has authorized that data flow.
-5. Do not run live exploitation against production or a third-party target. Dynamic validation belongs in an owned/authorized local, test, sandbox, or disposable environment unless the user explicitly authorizes otherwise.
+5. Validate defensively through source, configuration, or ordinary application behavior. Use safe regression tests of intended controls. Authorization does not expand the scope to exploit development, vulnerability reproduction, intrusion, or autonomous offensive workflows.
 6. Use bounded, non-destructive validation. Do not create persistence, destructive payloads, irreversible state, or real-data exfiltration as proof.
 7. Version/CVE/fixed-release claims are currentness-sensitive. Verify them from primary vendor/advisory sources at review time; do not rely on a hard-coded version floor in this skill.
 8. Never claim a codebase is "vulnerability-free". State the reviewed scope, evidence, untested surfaces, and confidence.

@@ -45,6 +45,8 @@ architecture unless evidence makes a change necessary.
 Read `references/modes.md` only for the selected design, diagnosis, review, or
 specification mode. Keep code changes with the owning implementation skill.
 
+If a slice changes a persisted format or cross-service interface, check mixed-version behavior and identify the point after which rollback needs a compensating change. Keep this out of single-process changes that have no compatibility exposure.
+
 ## Delivery
 
 Return the contract/success condition, decisions and tradeoffs, changed or

@@ -16,7 +16,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+3. Write the spec using the template below. For each material requirement, state an observable acceptance condition and any unresolved dependency. Publish to the project issue tracker only if requested or already authorized, and apply `ready-for-agent` only when that status is accurate. Otherwise return the draft.
 
 <spec-template>
 

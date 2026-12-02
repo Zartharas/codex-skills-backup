@@ -73,7 +73,13 @@ for explicit user approval before running it. Record the installed version,
 source checked, validation result, and any update that could not be safely
 automated.
 
+### Security coverage
+
+Use NVIDIA SkillSpector in static mode when available. Track directory scans, entrypoint-only scans, skipped files, and parser or dependency limitations separately. Inspect high-signal findings in source and review plugin hooks and MCP declarations separately. Treat a hosted connector's advertised tools, account authorization, and deployed code as three separate checks. See [NVIDIA scanning guidance](https://docs.nvidia.com/skills/scanning-agent-skills).
+
 ## Output contract
+
+For repeat scans, preserve the baseline, record the scanner version and scope, and distinguish mitigated, expected but still flagged, unresolved, and not scanned. Verify a fix by inspecting the changed behavior; never remove or suppress an alert merely to improve the count.
 
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 

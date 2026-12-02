@@ -47,6 +47,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+For remediation recommendations, identify the operational dependency, safety owner and approved change window. Verify recovery prerequisites and rollback with the owner before any operational change. If the process safety impact is unknown, keep the recommendation passive or offline. See [NIST SP 800-82 Rev. 3](https://csrc.nist.gov/pubs/sp/800/82/r3/final).
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

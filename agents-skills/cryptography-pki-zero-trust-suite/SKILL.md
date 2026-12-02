@@ -63,6 +63,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+Bind recommendations to the observed protocol/library profile and the applicable standard revision. For proposed rotation or migration, state how to verify trust-path continuity, rollback triggers, and key custody without exporting private material.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

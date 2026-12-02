@@ -22,7 +22,7 @@ Messages contain the observation type, title, subtitle, project, and observation
 2. Send `/newbot`, choose a display name, then choose a unique username ending in `bot`.
 3. BotFather returns an authentication token. Treat it like a password; anyone with it controls the bot.
 4. Open the new bot, press **Start**, and send it a message. Bots cannot initiate a private conversation before the user contacts them.
-5. Run `scripts/configure-telegram.mjs` from this skill. It collects the token through hidden terminal input, validates it with `getMe`, uses `getUpdates` to discover a recent chat when possible, sends a test with `sendMessage`, and stores the result with owner-only permissions.
+5. After consent to contact Telegram and send the test message, run `node scripts/configure-telegram.mjs --connect` from this skill directory. It uses hidden terminal input when a token is needed, validates it with `getMe`, uses `getUpdates` to discover a recent chat when possible, sends a test with `sendMessage`, and stores the result with owner-only permissions.
 
 Official references: [Telegram bots introduction](https://core.telegram.org/bots), [BotFather features](https://core.telegram.org/bots/features), and [Bot API methods](https://core.telegram.org/bots/api).
 
@@ -37,7 +37,7 @@ Official references: [Telegram bots introduction](https://core.telegram.org/bots
 
 ## Troubleshooting
 
-- `getMe failed: Unauthorized`: the token is wrong or revoked. Generate a new token in BotFather.
+- `getMe failed: HTTP 401`: verify the token privately; if it was revoked, generate a new token in BotFather. The helper suppresses raw network and API error details because they may contain credentials.
 - No chats found: the user must press Start and send the bot a message, then retry.
 - `getUpdates` says a webhook is active: automatic discovery cannot run while a webhook owns updates. Enter the numeric chat ID manually; do not delete a webhook without explicit permission.
 - `sendMessage` says chat not found: verify the chat ID and ensure the bot was started or added to the group.

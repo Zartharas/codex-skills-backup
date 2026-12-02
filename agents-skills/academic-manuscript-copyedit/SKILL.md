@@ -47,6 +47,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+When asked to check reporting completeness, identify the study design and consult the journal’s instructions and, where applicable, an [EQUATOR reporting checklist](https://www.equator-network.org/). Flag omissions as author queries; do not supply missing methods, outcomes, or ethics details.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

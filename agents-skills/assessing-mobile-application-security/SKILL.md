@@ -47,6 +47,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+When mapping an [OWASP MASVS](https://mas.owasp.org/MASVS/) control, record the assessed app build, platform, control ID, and evidence type. Distinguish static indications, verified behavior, and not tested. A repository review alone does not establish device behavior.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

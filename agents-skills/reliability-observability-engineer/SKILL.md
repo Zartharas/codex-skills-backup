@@ -32,6 +32,12 @@ observability or availability targets with evidence of resilience.
 Read `references/operability-design.md` when defining service indicators,
 telemetry, or recovery controls.
 
+For a reliability claim, pair the telemetry with a verified user journey. Record the signal’s source, unit, aggregation and time window; prefer existing stable [OpenTelemetry semantic conventions](https://opentelemetry.io/docs/specs/semconv/) and identify any runtime or exporter mismatch.
+
+### Instrumentation handoff
+
+Own service-level decisions, alert thresholds, failure modes and release signals here. For implementation or verification, read the [code instrumentation guide](references/instrumentation.md). The old observability-and-instrumentation name remains an entry point to the same guide.
+
 ## Output
 
 State the service model, evidence and assumptions, SLI/SLO definitions,

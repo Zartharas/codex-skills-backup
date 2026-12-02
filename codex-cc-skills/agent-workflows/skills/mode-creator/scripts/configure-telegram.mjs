@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
-import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
+import { atomicWriteJson, writePrivateBackup } from './private-settings-files.mjs';
 
 function fail(message) {
   console.error(`mode-creator Telegram setup: ${message}`);
@@ -11,11 +12,17 @@ function fail(message) {
 
 function parseArgs(argv) {
   const result = {};
-  for (let index = 0; index < argv.length; index += 2) {
-    const token = argv[index];
-    const value = argv[index + 1];
-    if (!token?.startsWith('--') || !value) fail('usage: configure-telegram.mjs [--types <csv>] [--concepts <csv>]');
-    result[token.slice(2)] = value;
+  for (let index = 0; index < argv.length; index += 1) {
+    const flag = argv[index];
+    if (flag === '--connect') {
+      result.connect = true;
+      continue;
+    }
+    const value = argv[++index];
+    if (!['--types', '--concepts'].includes(flag) || !value || value.startsWith('--')) {
+      fail('usage: configure-telegram.mjs --connect [--types <csv>] [--concepts <csv>]');
+    }
+    result[flag.slice(2)] = value;
   }
   return result;
 }
@@ -29,8 +36,8 @@ function expandHome(value) {
 function readJson(filePath) {
   try {
     return JSON.parse(readFileSync(filePath, 'utf8').replace(/^\uFEFF/, ''));
-  } catch (error) {
-    fail(`could not parse ${filePath}: ${error instanceof Error ? error.message : String(error)}`);
+  } catch {
+    fail('could not read or parse claude-mem settings');
   }
 }
 
@@ -104,15 +111,21 @@ async function askYesNo(label, defaultYes = true) {
 }
 
 async function telegramCall(token, method, body) {
-  const response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
-    method: body ? 'POST' : 'GET',
-    headers: body ? { 'content-type': 'application/json' } : undefined,
-    body: body ? JSON.stringify(body) : undefined,
-  });
+  let response;
+  try {
+    response = await fetch(`https://api.telegram.org/bot${token}/${method}`, {
+      method: body ? 'POST' : 'GET',
+      headers: body ? { 'content-type': 'application/json' } : undefined,
+      body: body ? JSON.stringify(body) : undefined,
+      redirect: 'error',
+      signal: AbortSignal.timeout(10_000),
+    });
+  } catch {
+    throw new Error(`${method} failed: network, redirect, or timeout error`);
+  }
   const payload = await response.json().catch(() => null);
   if (!response.ok || !payload?.ok) {
-    const description = payload?.description ?? `${response.status} ${response.statusText}`;
-    throw new Error(`${method} failed: ${description}`);
+    throw new Error(`${method} failed: HTTP ${response.status}`);
   }
   return payload.result;
 }
@@ -131,15 +144,8 @@ function chatsFromUpdates(updates) {
   return [...chats.entries()];
 }
 
-function atomicWriteJson(filePath, value) {
-  mkdirSync(path.dirname(filePath), { recursive: true, mode: 0o700 });
-  const tempPath = path.join(path.dirname(filePath), `.${path.basename(filePath)}.${process.pid}.tmp`);
-  writeFileSync(tempPath, `${JSON.stringify(value, null, 2)}\n`, { encoding: 'utf8', mode: 0o600 });
-  chmodSync(tempPath, 0o600);
-  renameSync(tempPath, filePath);
-}
-
 const args = parseArgs(process.argv.slice(2));
+if (!args.connect) fail('no action taken; --connect explicitly authorizes Telegram access and a test message');
 const types = splitCsv(args.types);
 const concepts = splitCsv(args.concepts);
 const dataDir = resolveDataDir();
@@ -155,6 +161,7 @@ try {
     }
   }
   if (!token) token = await promptLine('Paste the BotFather token (input is hidden): ', { hidden: true });
+  if (typeof token !== 'string' || !/^\d+:[A-Za-z0-9_-]+$/.test(token)) fail('invalid BotFather token format');
 
   const bot = await telegramCall(token, 'getMe');
   console.log(`Authenticated as @${bot.username ?? bot.first_name}.`);
@@ -194,8 +201,7 @@ try {
     ? `${settingsPath}.backup-${new Date().toISOString().replace(/[:.]/g, '-')}`
     : null;
   if (backupPath) {
-    copyFileSync(settingsPath, backupPath);
-    chmodSync(backupPath, 0o600);
+    writePrivateBackup(settingsPath, backupPath);
   }
   settings.CLAUDE_MEM_TELEGRAM_ENABLED = 'true';
   settings.CLAUDE_MEM_TELEGRAM_BOT_TOKEN = token;

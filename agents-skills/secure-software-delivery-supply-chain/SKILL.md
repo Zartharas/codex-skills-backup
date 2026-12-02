@@ -67,6 +67,11 @@ approval controls merely to reduce runtime or cost.
 
 ## Shared evidence model
 
+For artifact attestations, verify the subject digest against the artifact
+being deployed, then check the trusted builder identity, source and revision,
+and policy for the intended build. Record signature verification and
+provenance-policy verification separately. See [SLSA v1.2](https://slsa.dev/spec/v1.2/).
+
 For every candidate, separate:
 
 `observed artifact → trust boundary → weakness/control gap → attacker/supply-chain path → affected release/runtime → concrete impact`

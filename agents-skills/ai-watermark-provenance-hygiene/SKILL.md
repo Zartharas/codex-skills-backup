@@ -74,6 +74,8 @@ removed, because that can affect rendering or downstream workflows.
 python3 scripts/audit_dir.py ./content
 ```
 
+A detected provenance segment is not a validated manifest. With a trusted [C2PA](https://spec.c2pa.org/) verifier, report signature/trust and asset binding separately from claims about authorship or factual truth. If there is no manifest or verifier, state that provenance was not verified.
+
 ## Output rules
 
 Always separate findings into:

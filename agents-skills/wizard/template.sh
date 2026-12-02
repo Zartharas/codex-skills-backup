@@ -129,11 +129,22 @@ ask_secret() {
 # any existing line). Idempotent.
 write_env() {
   local key="$1" value="$2" tmp
-  touch "$ENV_FILE"
-  tmp=$(mktemp)
-  grep -vE "^${key}=" "$ENV_FILE" > "$tmp" || true
-  printf '%s=%s\n' "$key" "$value" >> "$tmp"
-  mv "$tmp" "$ENV_FILE"
+  if [[ ! "$key" =~ ^[A-Za-z_][A-Za-z0-9_]*$ || "$value" == *$'\n'* || "$value" == *$'\r'* ]]; then
+    warn "invalid .env key or multiline value"
+    return 1
+  fi
+  if [[ -L "$ENV_FILE" || ( -e "$ENV_FILE" && ! -f "$ENV_FILE" ) ]]; then
+    warn ".env destination must be a regular file"
+    return 1
+  fi
+  tmp=$(mktemp -- "${ENV_FILE}.tmp.XXXXXXXX") || return 1
+  if { [[ -e "$ENV_FILE" ]] && ! awk -v prefix="$key=" 'index($0, prefix) != 1' "$ENV_FILE" > "$tmp"; } ||
+     ! printf '%s=%s\n' "$key" "$value" >> "$tmp" ||
+     ! mv -- "$tmp" "$ENV_FILE"; then
+    rm -f -- "$tmp"
+    warn "could not update $ENV_FILE"
+    return 1
+  fi
   WRITTEN_ENV+=("$key")
   printf '  %s✓ wrote%s %s → %s\n' "$GREEN" "$RESET" "$key" "$ENV_FILE"
 }

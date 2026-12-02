@@ -65,6 +65,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+Attach the query window, time basis, telemetry source, known collection gaps and representative benign counterexamples to each detection finding. Distinguish no matches in the observed data from evidence of absence.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

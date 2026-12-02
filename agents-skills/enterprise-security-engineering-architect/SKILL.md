@@ -111,6 +111,12 @@ Route by **objective first**, vendor second.
 
 Load only the workflow and vendor/standards references needed for the task.
 
+### Shared review evidence
+
+For a mixed review, record each finding once with the observed evidence, affected scope, impact, severity rationale, and smallest defensive remedy. Assign source review, supply-chain controls, AI/MCP security and operational detection to their specialists. Reuse the evidence across workflows and keep unverified claims labeled.
+
+If several specialists need the same incident or control evidence, maintain one scoped index with artifact IDs and access limits. Reference rather than replicate sensitive telemetry, and keep an inferred causal chain distinct from collected events.
+
 ## Evidence-first operating loop
 
 Use the shortest discriminating path:

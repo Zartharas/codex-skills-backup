@@ -1,17 +1,14 @@
 #!/usr/bin/env node
 
 import {
-  chmodSync,
-  copyFileSync,
   existsSync,
   mkdirSync,
   readFileSync,
-  renameSync,
-  writeFileSync,
 } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { atomicWriteJson, writePrivateBackup } from './private-settings-files.mjs';
 
 const MODE_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*(?:--[a-z0-9]+(?:-[a-z0-9]+)*)?$/;
 const ITEM_ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -164,14 +161,6 @@ function validateMergedMode(mode) {
   }
 }
 
-function atomicWriteJson(filePath, value, mode = 0o600) {
-  mkdirSync(path.dirname(filePath), { recursive: true });
-  const tempPath = path.join(path.dirname(filePath), `.${path.basename(filePath)}.${process.pid}.tmp`);
-  writeFileSync(tempPath, `${JSON.stringify(value, null, 2)}\n`, { encoding: 'utf8', mode });
-  chmodSync(tempPath, mode);
-  renameSync(tempPath, filePath);
-}
-
 function timestamp() {
   return new Date().toISOString().replace(/[:.]/g, '-');
 }
@@ -230,8 +219,7 @@ const backupStamp = timestamp();
 let modeBackup = null;
 if (existsSync(destinationPath)) {
   modeBackup = `${destinationPath}.backup-${backupStamp}`;
-  copyFileSync(destinationPath, modeBackup);
-  chmodSync(modeBackup, 0o600);
+  writePrivateBackup(destinationPath, modeBackup);
 }
 atomicWriteJson(destinationPath, draft);
 
@@ -241,8 +229,7 @@ if (existsSync(settingsPath)) {
   const parsed = readJson(settingsPath, 'claude-mem settings');
   settings = parsed.env && typeof parsed.env === 'object' ? parsed.env : parsed;
   settingsBackup = `${settingsPath}.backup-${backupStamp}`;
-  copyFileSync(settingsPath, settingsBackup);
-  chmodSync(settingsBackup, 0o600);
+  writePrivateBackup(settingsPath, settingsBackup);
 }
 if (!args['no-activate']) settings.CLAUDE_MEM_MODE = modeId;
 if (telegramTypes.length > 0 || telegramConcepts.length > 0) {

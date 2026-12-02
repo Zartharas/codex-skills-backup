@@ -57,6 +57,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+For each proposed acceptance or exception, name the authorized decision owner, the covered system and period, any expiry or review trigger, and the compensating control. A recommendation remains pending unless the decision is documented.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

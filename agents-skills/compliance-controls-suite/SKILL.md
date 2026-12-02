@@ -60,6 +60,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+Map evidence to the exact requirement revision, system boundary, and applicable assessment period. Separate control design, rollout, and operating effectiveness. Reuse a shared artifact across frameworks only after checking it meets each framework’s evidence requirement.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

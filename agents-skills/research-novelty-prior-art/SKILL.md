@@ -34,6 +34,8 @@ operate, or commercial differentiation.
 Read `references/evidence-matrix.md` when producing a prior-art or feature
 matrix; it records evidence without converting uncertainty into a legal claim.
 
+Record the query variants, date cutoff and coverage limits per source family. For a potentially decisive comparison distinguish publication from priority/version dates, and do not mark inaccessible text as examined.
+
 ## Boundaries
 
 For systematic review or manuscript work, use `academic-research-suite`.

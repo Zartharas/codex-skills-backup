@@ -31,6 +31,17 @@ production fitness.
 Read `references/eval-record.md` when defining cases, graders, trial records,
 or a release gate.
 
+Report representative and stress-case slices separately. If a small or materially different slice is underpowered, report the numerator, denominator, and uncertainty instead of letting the aggregate pass rate decide release readiness. Use the [NIST AI RMF](https://www.nist.gov/itl/ai-risk-management-framework) to tie evidence to deployment context.
+
+### Harness changes
+
+For a harness change, pin the model, prompt, tools, and cases while changing
+one harness variable. Include a denied action, a failed tool call, and a
+resume or handoff case when relevant. Compare task success, authorization
+behavior, retry counts, and cost against the same baseline. Record the input
+and trace evidence needed to explain a regression. See the
+[harness engineering reference collection](https://github.com/ai-boost/awesome-harness-engineering).
+
 ## Boundaries
 
 Do not run uncontrolled agent actions, send sensitive datasets to graders, or

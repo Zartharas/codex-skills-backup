@@ -42,6 +42,8 @@ proposal has already been implemented.
 Read `references/artifact-skeletons.md` only for the chosen ADR, RFC, runbook,
 RCA, or handoff format.
 
+If the status changes, link the evidence that made it change (decision, release or check on a named revision) and mark any superseded record. Do not silently promote a draft or imply that historical evidence describes the live system.
+
 ## Completion
 
 Return the artifact, its status, evidence limitations, validation criteria,

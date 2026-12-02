@@ -28,6 +28,12 @@ Read only the workflow that matches the current request. Do not load every workf
 
 When two routes remain plausible, ask one narrow question or choose the more specific, lower-impact workflow and state the assumption.
 
+### Choose one editing pass
+
+Use this as the default general prose edit when the user has not named another editor. Route scholarly text to academic-manuscript-copyedit. Invoke voice matching only when requested and base it on authorized samples. Keep style flags separate from rewriting and never infer authorship from style alone. Do one edit and a preservation check before proposing another pass.
+
+Tie each substantial rewrite to a passage-level issue: vague reference, unsupported generalization, repeated point, or rhythm that obscures meaning. Leave effective passages intact; if specificity requires a fact not supplied, query the author instead of inventing texture.
+
 ## Shared execution contract
 
 1. Confirm the user’s objective, scope, evidence, environment, and required deliverable.

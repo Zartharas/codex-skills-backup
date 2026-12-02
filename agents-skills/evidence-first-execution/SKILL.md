@@ -11,6 +11,10 @@ Complete work efficiently without sacrificing the rigor needed for a defensible 
 
 Apply this skill before substantial implementation, debugging, validation, documentation, architecture changes, research work packages, or process expansion.
 
+### Workflow ownership
+
+Set the objective, evidence threshold, and smallest sufficient change here. Delegate each specialist step to one applicable workflow and reuse its evidence. When a check reports success with no output in a path expected to return evidence, verify a positive control before treating the result as proof of absence.
+
 ## Core principle
 
 Build evidence, not bureaucracy. Validate the real path before validating the validator. Apply rigor only where it protects the actual result. Stop a non-core detour after two unsuccessful iterations.
@@ -66,7 +70,7 @@ Tests, verifiers, static analyzers, mocks, checklists, and review mechanisms are
 Before expanding validation machinery:
 
 - exercise the real executable, integration, or runtime path;
-- verify that a passing test corresponds to the behavior actually relied upon;
+- verify that a passing test corresponds to the behavior actually relied upon; for a gate, use a known-good and a known-bad input when either a false pass or false fail could change the decision;
 - prefer one direct smoke test plus focused regression checks over large synthetic validation chains;
 - keep validation simpler than the behavior it protects.
 

@@ -111,17 +111,19 @@ Review its JSON result. Do not claim success if `ok` is not `true`.
 
 ## 6. Connect Telegram when needed
 
+Invoke the Telegram setup helper only after the user explicitly authorizes Telegram setup and the test message. Explain that the helper stores the bot token in local settings and can retain a copy in a settings backup. Confirm the intended destination and which observation metadata may leave the machine. If the user declines, skip the entire Telegram step.
+
 If alerts were requested and both bot token and chat ID are already present, ask permission to reuse them and send a test. If credentials are missing, explain the BotFather steps from the Telegram reference.
 
 Run the credential helper only after explicit consent:
 
 ```bash
-node <skill-directory>/scripts/configure-telegram.mjs \
+node <skill-directory>/scripts/configure-telegram.mjs --connect \
   --types <comma-separated-approved-types> \
   --concepts <comma-separated-approved-concepts>
 ```
 
-The helper accepts the token through hidden terminal input, validates it with `getMe`, discovers or asks for the chat ID, sends a test message, and stores the settings with owner-only permissions. Never pass the token as an argument.
+Without `--connect`, the helper exits before reading settings or accessing Telegram, even when credentials are already in the environment. With consent, it accepts the token through hidden terminal input when needed, validates it with `getMe`, discovers or asks for the chat ID, sends a test message, and stores the settings with owner-only permissions. Never pass the token as an argument.
 
 If the agent environment cannot give the user control of an interactive terminal, show the exact helper command and pause for the user to run it locally. This is the only acceptable manual boundary; do not ask them to paste the token into chat as a workaround. After they confirm, inspect only whether the credential fields are present—never print their values.
 

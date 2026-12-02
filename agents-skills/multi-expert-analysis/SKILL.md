@@ -47,6 +47,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+When expert lenses disagree, name the assumption or evidence gap driving the disagreement, the smallest observation that could resolve it, and whether it would change the decision. Keep minority concerns visible when the gap cannot be resolved.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate

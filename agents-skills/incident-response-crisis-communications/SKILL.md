@@ -50,6 +50,8 @@ When two routes remain plausible, ask one narrow question or choose the more spe
 
 ## Output contract
 
+Use [NIST SP 800-61 Rev. 3](https://csrc.nist.gov/pubs/sp/800/61/r3/final) to distinguish preparedness from detection, response and recovery. Mark each timestamped action as proposed, authorized, executed or verified; attach a recovery acceptance check before declaring restoration.
+
 Return the selected workflow alias, inputs used, evidence limitations, findings or artifact, validation performed, unresolved risks, and the next decision or authorization gate. Keep the answer proportional to the request.
 
 ## Completion gate
